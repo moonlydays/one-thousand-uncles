@@ -160,6 +160,7 @@
 				// Near func_tracktrain
 				"windows"		"\x55\x8B\xEC\x83\xEC\x14\x53\x56\x8B\xF1\x57\x8B\x06\xFF\x90\x38\x05\x00\x00"
 //				"windows64"		"\x48\x89\x5C\x24\x08\x48\x89\x74\x24\x10\x48\x89\x7C\x24\x18\x41\x56\x48\x83\xEC\x30\x48\x8B\x01\x48\x8B\xD9"	// INDIRECT_ANCHOR: no string xref or PDB anchor
+//				"windows64"		"\x48\x89\x5C\x24\x08\x48\x89\x74\x24\x10\x48\x89\x7C\x24\x18\x41\x56\x48\x83\xEC\x30\x48\x8B\x01\x48\x8B\xD9"	// INDIRECT_ANCHOR: no string xref or PDB anchor
 			}
 			"CBaseObject::CreateObjectGibs"
 			{
@@ -175,6 +176,7 @@
 				"linux64"		"@_ZN9CTFPlayer12DropAmmoPackERK15CTakeDamageInfobb"
 				"windows"		"\x55\x8B\xEC\x83\xEC\x2C\x53\x56\x8B\xF1\xC7\x45\xFC\x00\x00\x00\x00"
 //				"windows64"		"\x48\x89\x5C\x24\x08\x44\x88\x4C\x24\x20"	// REVIEW: no unique string xref
+//				"windows64"		"\x48\x89\x5C\x24\x08\x44\x88\x4C\x24\x20"	// REVIEW: no unique string xref
 			}
 			"CTFPlayer::CreateRagdollEntity"
 			{
@@ -183,6 +185,7 @@
 				"linux64"		"@_ZN9CTFPlayer19CreateRagdollEntityEbbbbbbbbib"
 				"windows"		"\x55\x8B\xEC\x53\x56\x57\x8B\xF9\x8B\x8F\x90\x12\x00\x00"
 //				"windows64"		"\x48\x8B\xC4\x88\x50\x10\x53\x57\x41\x57"	// REVIEW: no unique string xref
+//				"windows64"		"\x48\x8B\xC4\x88\x50\x10\x53\x57\x41\x57"	// REVIEW: no unique string xref
 			}
 			"CTFBotEngineerBuild::InitialContainedAction"
 			{
@@ -190,6 +193,7 @@
 				"linux"			"@_ZN19CTFBotEngineerBuild22InitialContainedActionEP6CTFBot"
 				"linux64"		"@_ZN19CTFBotEngineerBuild22InitialContainedActionEP6CTFBot"
 				"windows"		"\x8B\x0D\x2A\x2A\x2A\x2A\x56\xE8\x2A\x2A\x2A\x2A\x84\xC0\x0F\x84\x2A\x2A\x2A\x2A\x68\x4C\x48\x00\x00"
+//				"windows64"		"\x48\x89\x5C\x24\x08\x57\x48\x83\xEC\x40\x48\x8B\x0D"	// INDIRECT_ANCHOR: vtable slot match only
 //				"windows64"		"\x48\x89\x5C\x24\x08\x57\x48\x83\xEC\x40\x48\x8B\x0D"	// INDIRECT_ANCHOR: vtable slot match only
 			}
 			"CTFNavMesh::ComputeIncursionDistances"
