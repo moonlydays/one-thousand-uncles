@@ -229,6 +229,30 @@ public void Test_ReloadCommandNeedsAdminAccess()
     SPTest_AssertConVar("tf_bot_quota", "3");
 }
 
+public void Test_ReloadCommandRunsForAnAdminWhoCanChangeMaps()
+{
+    int client = SPTest_ConnectClient("Alice");
+    SPTest_SetClientFlags(client, ADMFLAG_CHANGEMAP);
+    SPTest_SetConVar("tf_bot_quota", "3");
+
+    SPTest_RunCommand(client, "sm_engipve_reload");
+
+    SPTest_AssertConVar("tf_bot_quota", "16");
+    SPTest_AssertMessage(client, MessageDest_Console, "[SM] Engineer PVE config was reloaded!");
+}
+
+public void Test_ReloadCommandIsRefusedToAdminsWithOtherFlags()
+{
+    int client = SPTest_ConnectClient("Alice");
+    SPTest_SetClientFlags(client, ADMFLAG_KICK | ADMFLAG_BAN);
+    SPTest_SetConVar("tf_bot_quota", "3");
+
+    SPTest_RunCommand(client, "sm_engipve_reload");
+
+    SPTest_AssertMessage(client, MessageDest_Console, "[SM] You do not have access to this command.");
+    SPTest_AssertConVar("tf_bot_quota", "3");
+}
+
 //-------------------------------------------------------//
 // Entities
 //-------------------------------------------------------//
@@ -388,9 +412,9 @@ public void Test_AutoTeamSendsTheHumanToBlue()
 public void Test_BecomeEngiBotMovesTheCallerToRed()
 {
     int client = SPTest_ConnectClient("Alice");
+    SPTest_SetClientFlags(client, ADMFLAG_ROOT);
 
-    // Clients have no admin flags in the fake server, so call the root-only command's handler directly.
-    cBecomeEngiBot(client, 0);
+    SPTest_RunCommand(client, "sm_becomeengibot");
 
     SPTest_AssertEquals(TFTeam_Bots, TF2_GetClientTeam(client));
     SPTest_AssertMessage(client, MessageDest_Center, "You are now an Engineer bot!");
@@ -404,6 +428,17 @@ public void Test_BecomeEngiBotNeedsRootAccess()
 
     SPTest_AssertMessage(client, MessageDest_Console, "[SM] You do not have access to this command.");
     SPTest_AssertNotCalled("ChangeClientTeam(");
+}
+
+public void Test_BecomeEngiBotIsRefusedToAdminsWithoutRoot()
+{
+    int client = SPTest_ConnectClient("Alice");
+    SPTest_SetClientFlags(client, ADMFLAG_GENERIC | ADMFLAG_CHANGEMAP | ADMFLAG_CHEATS);
+
+    SPTest_RunCommand(client, "sm_becomeengibot");
+
+    SPTest_AssertMessage(client, MessageDest_Console, "[SM] You do not have access to this command.");
+    SPTest_AssertEquals(TFTeam_Unassigned, TF2_GetClientTeam(client));
 }
 
 //-------------------------------------------------------//
