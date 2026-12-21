@@ -29,8 +29,8 @@
       "sourceType": "github"
     },
     "sptest-testing": {
-      "commit": "982bf0f71f582ef80735d7ba2ed07c28db3a9934",
-      "computedHash": "fae709077e43fd87ea6f85c4b2d084d056b4f5691e591b8dee522e43201ae914",
+      "commit": "53847022a3fb0dbe6c76ee765e522bcd2d940185",
+      "computedHash": "38fd6ffc570cf4216b4df24620a52565173b4033fcb8ff2b31a1aa8d649ecede",
       "skillPath": "skills/sptest-testing/SKILL.md",
       "source": "ampersoftware/sptest",
       "sourceType": "github"
