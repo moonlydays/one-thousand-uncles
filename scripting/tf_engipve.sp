@@ -463,7 +463,7 @@ void Config_LoadWeaponsFromKVToArray(KeyValues kv, ArrayList& array)
     }
 }
 
-void Config_DisposeOfBotItemArrayList(ArrayList array)
+void Config_DisposeOfBotItemArrayList(ArrayList& array)
 {
     if (array)
     {

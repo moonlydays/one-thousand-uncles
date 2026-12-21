@@ -14,6 +14,7 @@
 #define WEAPON_FRONTIER_JUSTICE 141
 #define WEAPON_POMSON           588
 #define WEAPON_WRENCH           7
+#define WEAPON_WRANGLER         140
 
 public void BeforePluginStart()
 {
@@ -108,6 +109,15 @@ MRESReturn CallPointIsWithin(int trigger, any& within)
 {
     float point[3] = { 0.0, 0.0, 0.0 };
     return view_as<MRESReturn>(SPTest_CallDetour("PointIsWithin", within, GetEntityAddress(trigger), point));
+}
+
+/** Loads a Weapons section the way Config_Load does, replacing the shipped config's weapons. */
+void LoadWeaponsFromString(const char[] config)
+{
+    KeyValues kv = new KeyValues("Weapons");
+    kv.ImportFromString(config);
+    Config_LoadWeaponsFromKV(kv);
+    delete kv;
 }
 
 //-------------------------------------------------------//
@@ -953,4 +963,28 @@ public void Test_BotWeaponsKeepTheAccountOfTheWeaponTheyReplace()
     int primary = GetPlayerWeaponSlot(bot, TFWeaponSlot_Primary);
     SPTest_AssertEquals(WEAPON_WIDOWMAKER, GetEntProp(primary, Prop_Send, "m_iItemDefinitionIndex"));
     SPTest_AssertEquals(1234, GetEntProp(primary, Prop_Send, "m_iAccountID"));
+}
+
+public void Test_WeaponsMissingFromAReloadedConfigAreCleared()
+{
+    LoadWeaponsFromString("\"Weapons\" { \"Secondary\" { \"Weapon\" \"140\" } }");
+
+    SPTest_AssertEquals(INVALID_HANDLE, g_hPrimaryWeapons);
+    SPTest_AssertEquals(INVALID_HANDLE, g_hMeleeWeapons);
+    SPTest_AssertEquals(1, g_hSecondaryWeapons.Length);
+}
+
+public void Test_BotsResupplyAfterAReloadDropsAWeaponSlot()
+{
+    DefineConfigWeapons();
+    TF2EconFake_DefineItem(WEAPON_WRANGLER, "tf_weapon_laser_pointer");
+    SPTest_DefineItem(WEAPON_WRANGLER, TFWeaponSlot_Secondary);
+    LoadWeaponsFromString("\"Weapons\" { \"Secondary\" { \"Weapon\" \"140\" } }");
+    int bot = ConnectAs("bot", TFClass_Engineer, ClientKind_Bot);
+
+    FireInventoryApplication(bot);
+
+    SPTest_AssertEquals(-1, GetPlayerWeaponSlot(bot, TFWeaponSlot_Primary), "no primary is configured any more");
+    int secondary = GetPlayerWeaponSlot(bot, TFWeaponSlot_Secondary);
+    SPTest_AssertEquals(WEAPON_WRANGLER, GetEntProp(secondary, Prop_Send, "m_iItemDefinitionIndex"));
 }
